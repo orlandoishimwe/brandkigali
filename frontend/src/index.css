@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+:root { --bg: #EAFF95; --fg: #0A2926; color-scheme: light; }
+:root[data-theme="dark"] { --bg: #0A2926; --fg: #EAFF95; color-scheme: dark; }
+
+@theme inline {
+  --color-scarlet: #FF3800;
+  --color-timber: #0A2926;
+  --color-jonquil: #EAFF95;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --font-display: Futura, Jost, sans-serif;
+  --font-body: Lora, Georgia, serif;
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --animate-squash: squash .35s;
+
+  @keyframes squash { 50% { scale: 1.45 .65; } }
+}
+
+body { @apply bg-bg text-fg font-body; }
+h1, h2, h3, button { @apply font-display font-bold; }
+
+@utility section { padding: 6rem max(1.25rem, 8vw) 2rem; }

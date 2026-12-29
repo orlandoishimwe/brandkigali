@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BrandKigali | Make people talk about your brand</title>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Lora:wght@400;600&display=swap" rel="stylesheet" />
+    <script>
+      let saved
+      try { saved = localStorage.getItem('theme') } catch { /* storage blocked */ }
+      document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

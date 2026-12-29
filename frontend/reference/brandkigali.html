@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BrandKigali | Make people talk about your brand</title>
+<meta name="claude:search" content="Website for BrandKigali, a creative agency. Visitors play with a 3D logo, browse selected work on a rotating cylinder, search and filter services, and prepare an enquiry. Green, lime and scarlet design with a floating island menu.">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--s:#FF3800;--t:#0A2926;--j:#EAFF95;--bg:#EAFF95;--fg:#0A2926;--spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0A2926;--fg:#EAFF95;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0A2926;--fg:#EAFF95;color-scheme:dark}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font:400 1.05rem/1.65 Lora,Georgia,serif;overflow-x:hidden}
+h1,h2,h3,button,.ui{font-family:Futura,Jost,sans-serif;font-weight:700;line-height:1.1}
+h1{font-size:clamp(2.6rem,8vw,6rem);color:var(--s)}h2{font-size:clamp(2rem,5vw,3.4rem);color:var(--s);margin-bottom:1.2rem}
+section{padding:6rem max(1.2rem,8vw) 2rem}p{max-width:60ch}
+button,.btn{font:700 1rem Futura,Jost,sans-serif;border:2px solid var(--fg);background:transparent;color:var(--fg);border-radius:99px;padding:.8rem 1.4rem;cursor:pointer;text-decoration:none;display:inline-block}
+.mag{transition:translate .25s var(--spring)}.pri{background:var(--s);border-color:var(--s);color:var(--t);font-size:1.2rem}
+:focus-visible{outline:3px solid var(--s);outline-offset:3px}
+#island{position:fixed;z-index:9;top:0;padding-top:env(safe-area-inset-top,0px);left:50%;translate:-50% 0;margin-top:10px;width:max-content;max-width:96vw}
+.bar{display:flex;align-items:center;gap:.3rem;background:var(--t);color:var(--j);border-radius:99px;padding:.35rem;box-shadow:0 8px 30px #0005}
+.bar button{color:var(--j);border:0;padding:.55rem .85rem}#where{min-width:5.5rem;text-align:center}
+#q{width:0;border:0;background:none;color:var(--j);font:1rem Lora,serif;transition:width .45s var(--spring);padding:0}
+.open #q{width:min(38vw,240px);padding:0 .5rem}.open #where{display:none}
+.menu{position:absolute;min-width:180px;background:var(--t);border-radius:20px;padding:.5rem;scale:0;opacity:0;visibility:hidden;transition:.3s var(--spring);margin-top:.4rem}
+.menu.on{scale:1;opacity:1;visibility:visible}.menu a{display:block;color:var(--j);padding:.55rem .9rem;text-decoration:none;font-family:Futura,Jost,sans-serif}
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:5rem max(1rem,5vw) 3rem;background:var(--t);overflow:hidden}
+#three{position:absolute;inset:0;touch-action:pan-y}
+#explore{margin-top:1.4rem;width:128px;height:128px;border-radius:50%;background:var(--s);color:#fff;display:grid;place-items:center;text-decoration:none;font:500 1.5rem Futura,Jost,sans-serif;box-shadow:0 10px 30px #0006;transition:scale .3s var(--spring)}
+#explore:hover{scale:1.08}
+.glass{position:relative;max-width:660px;padding:clamp(1.2rem,3vw,2.2rem);border-radius:32px;background:#0a292699;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #eaff9540;color:var(--j)}
+.glass h1{font-size:clamp(2.2rem,5.5vw,4.4rem);margin-bottom:1rem}
+#three canvas{display:block}
+small{display:block;opacity:.8;margin-top:.6rem}
+#stage{position:relative;height:540px;perspective:1400px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+.card{position:absolute;left:50%;top:15px;width:min(290px,70vw);height:510px;margin-left:calc(min(290px,70vw)/-2);border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;font-size:.95rem;color:var(--j);background:linear-gradient(160deg,#1d5a50,var(--t) 70%);transition:transform .6s var(--spring),filter .4s,opacity .4s}
+.card:nth-child(3n+2){background:linear-gradient(160deg,#a32a0a,var(--t) 70%)}.card:nth-child(3n){background:linear-gradient(160deg,#5d6b25,var(--t) 70%)}
+.card h3{font-size:1.5rem}.arrow{position:absolute;top:50%;translate:0 -50%;z-index:20;width:52px;height:52px;padding:0;background:#fff;color:var(--s);border:0;font-size:1.8rem}
+#prev{left:max(4px,calc(50% - 440px))}#next{right:max(4px,calc(50% - 440px))}
+#clients{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none;padding:0;margin-top:1rem}#clients li{border:2px solid;border-radius:99px;padding:.6rem 1.1rem;font:700 1rem Futura,Jost,sans-serif}
+.sk>*{background:#eaff9533;color:transparent!important;border-radius:6px;animation:p 1s infinite alternate}@keyframes p{to{opacity:.35}}
+.tabs{position:relative;display:inline-flex;flex-wrap:wrap;gap:.2rem;margin-bottom:1.5rem}.tabs button{border:0;position:relative}
+#pill{position:absolute;background:var(--s);border-radius:99px;transition:.4s var(--spring)}.tabs button[aria-pressed=true]{color:var(--t)}
+#list{list-style:none;padding:0}#list li{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 0;border-bottom:1px solid;font:700 1.4rem Futura,Jost,sans-serif}
+#seal{width:min(80vw,380px);display:block;margin:auto}
+#mini{position:fixed;right:10px;bottom:env(safe-area-inset-bottom,0px);width:96px;margin-bottom:10px;background:var(--bg);border-radius:50%;z-index:5;pointer-events:none}
+#seal,#mini{fill:var(--fg)}text{font:700 34px Futura,Jost,sans-serif;letter-spacing:2px}
+input,textarea{width:100%;max-width:480px;display:block;margin:0 0 .8rem;padding:.9rem 1rem;border:2px solid var(--fg);border-radius:14px;background:transparent;color:var(--fg);font:1rem Lora,serif}
+.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:1rem}
+.fill{position:relative;overflow:hidden;isolation:isolate;min-width:230px}.fill::before{content:"";position:absolute;inset:0;background:var(--s);transform-origin:left;scale:var(--p,0) 1;z-index:-1}
+.tog{width:64px;height:34px;padding:0;position:relative}.tog i{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:99px;background:var(--fg);transition:left .35s var(--spring)}
+.tog[aria-checked=true] i{left:34px;animation:sq .35s}.tog[aria-checked=false] i{animation:sq2 .35s}
+@keyframes sq{50%{scale:1.45 .65}}@keyframes sq2{50%{scale:1.45 .65}}
+footer{padding:3rem max(1.2rem,8vw) 8rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+#track{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:hidden}
+#dot{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:99px;background:var(--s);z-index:1;pointer-events:none;box-shadow:0 0 16px #FF380099}
+.glass,#stage,.tabs,#seal,.row,#clients li,#list li>small,section h2,section h3,section p,section input,section textarea,footer{position:relative;z-index:2}
+#list li{position:static}#list li span{position:relative;z-index:2}#list li>small{display:block}
+input,textarea{background:var(--bg)}#mail{background:var(--bg);border-color:var(--s);transition:background .3s,scale .3s var(--spring)}#mail.filled{background:var(--s);scale:1.06}
+</style></head><body>
+<nav id="island" aria-label="Main">
+<div class="bar"><button id="mb" aria-expanded="false">Menu</button><span id="where" class="ui">Home</span><input id="q" type="search" aria-label="Search services" placeholder="Search services" tabindex="-1"><button id="sb" aria-expanded="false">Search</button></div>
+<div class="menu" id="menu"><a href="#hero">Home</a><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</nav>
+<main>
+<section id="hero" data-n="Home"><div id="three" aria-label="Interactive 3D BrandKigali logos"></div>
+<div class="glass"><h1>Make people talk about your brand</h1><p>We’re a Kigali creative agency. We help businesses tell their stories, connect with their audience and reach their goals.</p><a id="explore" href="#work">EXPLORE</a></div></section>
+<section id="work" data-n="Work"><h2>Selected work</h2><div id="stage"><div id="cyl"></div><button class="arrow" id="prev" aria-label="Previous project">‹</button><button class="arrow" id="next" aria-label="Next project">›</button></div>
+<h3 style="margin-top:3rem;font-size:1.8rem">Trusted by leading organizations</h3><ul id="clients"></ul></section>
+<section id="services" data-n="Services"><h2>What we do</h2><div class="tabs" id="tabs"><span id="pill"></span></div><ul id="list"></ul></section>
+<section id="about" data-n="About"><h2>Stories people remember</h2><p>People don’t fall in love with products. They connect with stories, trust personalities and remember experiences. Our creatives bring more than 15 years of combined experience.</p><p style="margin:1rem 0 2rem">We work in four steps: discover, define, create and launch.</p><svg id="seal" viewBox="-250 -250 500 500" role="img" aria-label="BrandKigali Ltd, Kigali, Rwanda"></svg></section>
+<section id="contact" data-n="Contact"><h2>Let’s brand Kigali</h2>
+<input id="name" placeholder="Your name" aria-label="Your name"><textarea id="msg" rows="4" placeholder="Tell us about your brand" aria-label="Your message"></textarea>
+<div class="row"><button class="fill mag" id="send">Prepare my enquiry</button></div>
+<div class="row"><a class="btn" id="mail" target="_blank" rel="noopener">Open in Gmail</a></div>
+<div class="row"><button class="fill" id="hold">Hold to clear the form</button></div>
+<div class="row"><button class="tog" id="theme" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button><span>Dark mode</span></div>
+</section></main>
+<svg id="track" aria-hidden="true"><path id="trail" fill="none" stroke="#FF3800" stroke-width="2"/></svg>
+<div id="dot" aria-hidden="true"></div>
+<footer>BrandKigali Ltd, KK 409 St, Kagarama, Kicukiro, Kigali<br>info@brandkigali.com<br><a href="https://www.instagram.com/brand_kigali/" style="color:inherit" target="_blank" rel="noopener">@brand_kigali on Instagram</a></footer>
+<svg id="mini" viewBox="-250 -250 500 500" aria-hidden="true"></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* seal */
+const P=['M675 412H750C750 504 675 578 583 578V503C634 503 675 462 675 412Z','M809 412H884C884 504 809 578 717 578V503C768 503 809 462 809 412Z','M653 588H749C749 630 782 663 824 663V738C776 738 730 714 701 674C672 714 626 738 578 738V663C620 663 653 630 653 588Z'];
+const year=new Date().getFullYear(),est='EST. '+year;
+['#seal','#mini'].forEach((id,i)=>{$(id).innerHTML=`<g class="spin"><path id="a${i}" d="M-190 0A190 190 0 0 1 190 0" fill="none"/><path id="b${i}" d="M-215 0A215 215 0 0 0 215 0" fill="none"/><text text-anchor="middle"><textPath href="#a${i}" startOffset="50%">BRANDKIGALI LTD</textPath></text><text text-anchor="middle"><textPath href="#b${i}" startOffset="50%">KIGALI - RWANDA</textPath></text></g><g transform="translate(-95 -125) scale(.62) translate(-578 -412)">${P.map(d=>`<path d="${d}"/>`).join('')}</g><text y="125" text-anchor="middle" style="font-size:${i?0:26}px">${est}</text>`});
+/* scroll: seal + section name */
+function onScroll(){if(!calm)$$('.spin').forEach(g=>g.setAttribute('transform',`rotate(${scrollY*.25})`));let n='Home';$$('section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.5)n=s.dataset.n});$('#where').textContent=n}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* magnetic */
+$$('.mag').forEach(b=>{b.onpointermove=e=>{if(calm||e.pointerType!='mouse')return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.x-r.width/2)*.25}px ${(e.clientY-r.y-r.height/2)*.35}px`};b.onpointerleave=()=>b.style.translate=''});
+/* origin-aware menu + search expand */
+const menu=$('#menu'),mb=$('#mb');
+function setMenu(on){if(on){const r=mb.getBoundingClientRect(),n=$('#island').getBoundingClientRect();menu.style.left='0px';menu.style.transformOrigin=`${r.x+r.width/2-n.x}px top`}menu.classList.toggle('on',on);mb.setAttribute('aria-expanded',on)}
+mb.onclick=e=>{e.stopPropagation();setMenu(!menu.classList.contains('on'))};addEventListener('click',()=>setMenu(false));
+function setSearch(on){$('.bar').classList.toggle('open',on);$('#sb').textContent=on?'Close':'Search';$('#sb').setAttribute('aria-expanded',on);$('#q').tabIndex=on?0:-1;if(on)$('#q').focus();else{$('#q').value='';draw()}}
+$('#sb').onclick=()=>setSearch(!$('.bar').classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key=='Escape'){setMenu(false);setSearch(false)}});
+/* services with pill glide */
+const S=[['Brand strategy','Strategy'],['Brand voice','Strategy'],['Brand management','Strategy'],['Brand identity and design','Design'],['Visual storytelling','Design'],['Interactive experiences','Design'],['Content creation','Growth'],['Digital marketing','Growth']];
+let cat='All';
+function draw(){const q=$('#q').value.toLowerCase(),r=S.filter(([n,c])=>(cat=='All'||c==cat)&&n.toLowerCase().includes(q));$('#list').innerHTML=r.map(([n,c])=>`<li><span>${n}</span><small>${c}</small></li>`).join('')||'<li>No service matches. Try “brand”.</li>'}
+['All','Strategy','Design','Growth'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.setAttribute('aria-pressed',c==cat);b.onclick=()=>{cat=c;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x==b));glide();draw()};$('#tabs').append(b)});
+function glide(){const b=$('#tabs [aria-pressed=true]'),p=$('#pill').style;p.left=b.offsetLeft+'px';p.top=b.offsetTop+'px';p.width=b.offsetWidth+'px';p.height=b.offsetHeight+'px'}
+$('#q').oninput=()=>{cat='All';$$('#tabs button').forEach((x,i)=>x.setAttribute('aria-pressed',!i));glide();draw();$('#services').scrollIntoView()};
+draw();glide();document.fonts.ready.then(glide);addEventListener('resize',glide);
+/* cylinder + skeleton handoff */
+const W=[['Kivunoir Kafe','An animation for the café’s 5th anniversary.'],['Kwita Izina 25','Screen animations for the gala dinner.'],['RGGI Roundtable','Photo coverage carousels across three days.'],['Umuganura','Illustrated holiday posts.'],['MINICT','Proposal: communication and PR framework.'],['Kigali Leading TSS','Proposal: student recruitment plan.']];
+const cyl=$('#cyl'),N=W.length;let cur=0,drag=null;
+cyl.innerHTML=W.map(w=>`<article class="card sk"><h3>${w[0]}</h3><p>${w[1]}</p></article>`).join('');
+function place(){const k=Math.min(1,innerWidth/800);$$('.card').forEach((c,i)=>{let o=((i-cur)%N+N)%N;if(o>N/2)o-=N;const d=Math.abs(o),s=Math.sign(o);c.style.transform=`translateX(${s*[0,210,350,420][d]*k}px) translateZ(${-d*90}px) rotateY(${o*16}deg)`;c.style.zIndex=10-d;c.style.filter=d?`blur(${d*1.5}px) saturate(.7) brightness(${1-d*.12})`:'';c.style.opacity=d>2?0:1;c.setAttribute('aria-hidden',d>0)})}
+place();addEventListener('resize',place);
+const go=n=>{cur=(cur+n+N)%N;place()};
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){setTimeout(()=>$$('.card').forEach(c=>c.classList.remove('sk')),700);o.disconnect()}}).observe($('#stage'));
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+$('#stage').onpointerdown=e=>{if(e.target.closest('button'))return;drag=e.clientX;e.currentTarget.setPointerCapture(e.pointerId)};
+$('#stage').onpointerup=e=>{if(drag!==null&&Math.abs(e.clientX-drag)>40)go(e.clientX<drag?1:-1);drag=null};
+$('#stage').onpointercancel=()=>drag=null;
+$('#clients').innerHTML=['World Resources Institute','Hologic','Visit Rwanda','MTN','AmCham Rwanda','Kigali International Financial Centre','RwandAir','Volkswagen Move','Agaciro Development Fund','Kepler College','Prime Insurance'].map(n=>`<li>${n}</li>`).join('');
+/* button to progress */
+let busy;
+$('#send').onclick=()=>{const b=$('#send'),n=$('#name').value.trim(),m=$('#msg').value.trim();if(!n||!m){b.textContent='Add your name and message';return}if(busy)return;let p=0;busy=setInterval(()=>{p+=.05;b.style.setProperty('--p',p);b.textContent='Preparing '+Math.min(100,Math.round(p*100))+'%';if(p>=1){clearInterval(busy);busy=0;b.textContent='Enquiry ready';gmail()}},50)};
+/* hold to confirm */
+const h=$('#hold');let raf,t0;
+function start(){cancelAnimationFrame(raf);t0=performance.now();(function f(t){const p=Math.max(0,(t-t0)/1200);h.style.setProperty('--p',Math.min(p,1));if(p<1)raf=requestAnimationFrame(f);else{$('#name').value=$('#msg').value='';clearInterval(busy);busy=0;$('#send').style.setProperty('--p',0);$('#send').textContent='Prepare my enquiry';h.textContent='Form cleared'}})(t0)}
+function stop(){cancelAnimationFrame(raf);h.style.setProperty('--p',0);h.textContent='Hold to clear the form'}
+h.onpointerdown=start;h.onpointerup=h.onpointerleave=h.onpointercancel=stop;h.onkeydown=e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();start()}};h.onkeyup=stop;h.oncontextmenu=e=>e.preventDefault();
+/* toggle squash */
+const th=$('#theme'),dark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+th.setAttribute('aria-checked',dark());th.onclick=()=>{const d=!dark();document.documentElement.dataset.theme=d?'dark':'light';th.setAttribute('aria-checked',d)};
+/* 3D logo cluster with click momentum */
+try{
+const box=$('#three'),ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.75));ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.15;box.append(ren.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,1,6000);
+const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#8fa6a0');g.addColorStop(.5,'#0A2926');g.addColorStop(1,'#020a09');x.fillStyle=g;x.fillRect(0,0,1024,512);
+[[80,60,60,300,'#fff'],[330,30,220,70,'#fff'],[640,90,30,320,'#EAFF95'],[850,140,120,90,'#fff'],[480,330,200,25,'#FF3800']].forEach(([a,b,w,v,k])=>{x.fillStyle=k;x.fillRect(a,b,w,v)});
+const env=new THREE.CanvasTexture(c);env.mapping=THREE.EquirectangularReflectionMapping;sc.environment=new THREE.PMREMGenerator(ren).fromEquirectangular(env).texture;
+const mats=[[0xeaff95,.55],[0xff3800,.45],[0x2f8f7c,.9],[0x0d3833,.8]].map(([color,metalness])=>new THREE.MeshPhysicalMaterial({color,metalness,roughness:.07,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.6}));
+const dl=new THREE.DirectionalLight(0xffffff,.9);dl.position.set(-1,1,2);sc.add(dl);
+const geos=P.map(d=>{const s=new THREE.Shape(),X=v=>v-731,Y=v=>575-v;let cx=0,cy=0;
+d.match(/[MHVCZ][^MHVCZ]*/g).forEach(k=>{const n=(k.slice(1).match(/\d+/g)||[]).map(Number),t=k[0];if(t=='M'){cx=n[0];cy=n[1];s.moveTo(X(cx),Y(cy))}else if(t=='H'){cx=n[0];s.lineTo(X(cx),Y(cy))}else if(t=='V'){cy=n[0];s.lineTo(X(cx),Y(cy))}else if(t=='C'){s.bezierCurveTo(X(n[0]),Y(n[1]),X(n[2]),Y(n[3]),X(n[4]),Y(n[5]));cx=n[4];cy=n[5]}});
+const geo=new THREE.ExtrudeGeometry(s,{depth:60,bevelThickness:14,bevelSize:7,bevelSegments:6,curveSegments:24});geo.computeBoundingBox();const o=geo.boundingBox.getCenter(new THREE.Vector3());geo.translate(-o.x,-o.y,-o.z);return{geo,at:o.setZ(0)}});
+const world=new THREE.Group();sc.add(world);const rnd=a=>(Math.random()-.5)*a,logos=[],pieces=[];
+const count=innerWidth<700?11:22;
+for(let i=0;i<count;i++){const L=new THREE.Group(),a=i*2.4,r=Math.sqrt((i+.5)/count);L.position.set(Math.cos(a)*r*780+rnd(120),Math.sin(a)*r*430+rnd(100),rnd(500));L.rotation.set(rnd(2),rnd(3),rnd(3));L.scale.setScalar(.65+Math.random()*.45);L.userData={v:new THREE.Vector2(),y:L.position.y};
+geos.forEach(({geo,at})=>{const m=new THREE.Mesh(geo,mats[i%4]);m.position.copy(at);m.userData={home:at,v:new THREE.Vector3(),w:new THREE.Vector3()};L.add(m);pieces.push(m)});world.add(L);logos.push(L)}
+const size=()=>{const w=box.clientWidth,hh=box.clientHeight;ren.setSize(w,hh);cam.aspect=w/hh;cam.position.z=Math.min(2400,Math.max(1300,900/cam.aspect));cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+/* scatter on cursor pass: each piece reacts on its own */
+const hero=$('#hero'),wp=new THREE.Vector3(),q=new THREE.Quaternion(),dir=new THREE.Vector3();let last=null;
+function scatter(e){const r=box.getBoundingClientRect(),mx=e.clientX-r.x,my=e.clientY-r.y,a=last||[mx,my],dx=mx-a[0],dy=my-a[1],len=dx*dx+dy*dy,R=Math.max(55,r.width*.05);last=[mx,my];world.updateMatrixWorld();
+pieces.forEach(m=>{m.getWorldPosition(wp).project(cam);const sx=(wp.x+1)/2*r.width,sy=(1-wp.y)/2*r.height,k=len?Math.max(0,Math.min(1,((sx-a[0])*dx+(sy-a[1])*dy)/len)):0,ox=sx-a[0]-dx*k,oy=sy-a[1]-dy*k,d=Math.hypot(ox,oy)||1;if(d>R)return;
+const f=(1-d/R)*9+2;m.parent.getWorldQuaternion(q).invert();dir.set(ox/d,-oy/d,rnd(1.2)).applyQuaternion(q).multiplyScalar(f/m.parent.scale.x);m.userData.v.add(dir).clampLength(0,24);m.userData.w.set(rnd(.25),rnd(.25),rnd(.2))})}
+hero.addEventListener('pointermove',scatter);hero.addEventListener('pointerdown',e=>{last=null;scatter(e)});['pointerleave','pointercancel','pointerup'].forEach(n=>hero.addEventListener(n,()=>last=null));
+let seen=true,t=0;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(box);
+(function loop(){requestAnimationFrame(loop);if(!seen)return;t+=.01;logos.forEach((L,i)=>{const v=L.userData.v;v.multiplyScalar(.95);L.rotation.y+=v.x+(calm?0:.002);L.rotation.x+=v.y;if(!calm)L.position.y=L.userData.y+Math.sin(t+i)*14});
+pieces.forEach(m=>{const u=m.userData;u.v.addScaledVector(u.home.clone().sub(m.position),.025).multiplyScalar(.93);m.position.add(u.v);['x','y','z'].forEach(k=>{const back=Math.atan2(Math.sin(m.rotation[k]),Math.cos(m.rotation[k]));u.w[k]=(u.w[k]-back*.012)*.94;m.rotation[k]+=u.w[k]})});ren.render(sc,cam)})();
+}catch(e){console.warn('3D logos need WebGL',e)}
+/* orange trail: the circle follows this path as you scroll */
+function gmail(){const n=$('#name').value.trim(),m=$('#msg').value.trim();$('#mail').href='https://mail.google.com/mail/?view=cm&fs=1&to=info@brandkigali.com&su='+encodeURIComponent('Enquiry'+(n?' from '+n:''))+'&body='+encodeURIComponent(m)}
+gmail();$('#name').addEventListener('input',gmail);$('#msg').addEventListener('input',gmail);
+(()=>{const trail=$('#trail'),dot=$('#dot'),track=$('#track'),mail=$('#mail');let pts=[],total=1,end=1,cur=0,sig='';
+const box=s=>{const r=$(s).getBoundingClientRect();return{x:r.x+scrollX,y:r.y+scrollY,w:r.width,h:r.height,cx:r.x+scrollX+r.width/2,cy:r.y+scrollY+r.height/2,r:r.right+scrollX,b:r.bottom+scrollY}};
+const curve=p=>p.slice(0,-1).map((a,i)=>{const o=p[i-1]||a,b=p[i+1],c=p[i+2]||b;return`C${a[0]+(b[0]-o[0])/6} ${a[1]+(b[1]-o[1])/6} ${b[0]-(c[0]-a[0])/6} ${b[1]-(c[1]-a[1])/6} ${b[0]} ${b[1]}`}).join('');
+function build(){const W=document.documentElement.clientWidth,e=box('#explore'),st=box('#stage'),cl=box('#clients'),li=box('#list'),se=box('#seal'),m=box('#mail'),R=Math.min(se.w/2+14,W/2-6);
+const a=[[e.r+22,e.b-22],[W*.62,box('#hero').b+20],[W*.84,st.y-30],[W*.62,st.y+st.h*.3],[W*.12,st.y+st.h*.72],[W*.28,st.b+10],[W*.82,cl.y+cl.h*.25],[W*.72,cl.b+50],[W*.55,li.y],[W*.3,li.y+li.h*.5],[W*.5,li.b+30],[se.cx-R*.7,se.cy-R-40],[se.cx,se.cy-R]];
+const z=[[se.cx+R,se.cy],[Math.min(W-14,se.cx+R+30),se.b+80],[Math.min(W-14,m.r+90),m.cy-60],[m.r,m.cy]];
+const d=`M${a[0]}${curve(a)}A${R} ${R} 0 0 1 ${se.cx} ${se.cy+R}A${R} ${R} 0 0 1 ${se.cx} ${se.cy-R}A${R} ${R} 0 0 1 ${z[0]}${curve(z)}`;
+trail.setAttribute('d',d);track.style.height=(m.b+40)+'px';
+const L=trail.getTotalLength();
+trail.setAttribute('d',`M${a[0]}${curve(a)}`);const L0=trail.getTotalLength(),L2=L0+R*Math.PI*2.5,low=se.cy+R;trail.setAttribute('d',d);
+let q=trail.getPointAtLength(0),k=q.y,from=null;pts=[[k,q.x,q.y]];
+for(let i=1;i<=900;i++){const l=L*i/900,n=trail.getPointAtLength(l),min=k+L/900*.02;
+if(l<=L0)k=Math.max(min,n.y);else if(l<=L2){if(from===null)from=k;k=from+(low-from)*(l-L0)/(L2-L0)}else k=Math.max(min,low+(n.y-se.cy)/(m.cy-se.cy)*(m.cy-low));
+pts.push([k,n.x,n.y]);q=n}
+total=k;end=Math.max(1,Math.min(document.documentElement.scrollHeight-innerHeight,m.y-innerHeight*.45))}
+function frame(){requestAnimationFrame(frame);const s=[document.body.scrollHeight,innerWidth,box('#list').h].join();if(s!=sig){sig=s;build()}
+const f=Math.max(0,Math.min(1,scrollY/end));cur+=(f-cur)*(calm?1:.12);
+const k=cur>.999?total:cur*end+innerHeight*(.8-.35*cur);let i=pts.findIndex(p=>p[0]>=k);if(i<0)i=pts.length-1;
+let x=pts[i][1],y=pts[i][2],w=22,hh=22;const t=Math.max(0,Math.min(1,(cur-.93)/.065));
+if(t){const m=box('#mail');x+=(m.cx-x)*t;y+=(m.cy-y)*t;w+=(m.w-22)*t;hh+=(m.h-22)*t}
+dot.style.width=w+'px';dot.style.height=hh+'px';dot.style.transform=`translate(${x-w/2}px,${y-hh/2}px)`;dot.style.zIndex=t?3:1;dot.style.opacity=t>.6?(1-t)*2.5:1;mail.classList.toggle('filled',t>.85)}
+document.fonts.ready.then(()=>sig='');frame()})();
+</script></body></html>

@@ -1,10 +1,12 @@
 import { categories, services } from '../data/services'
+import { useContent } from '../hooks/useContent'
 import Heading from '../components/ui/Heading'
 import PillTabs from '../components/ui/PillTabs'
 
 export default function Services({ query, category, onCategory }) {
+  const { data } = useContent('/api/services', services)
   const text = query.trim().toLowerCase()
-  const shown = services.filter((s) => (category === 'All' || s.category === category) && s.name.toLowerCase().includes(text))
+  const shown = data.filter((s) => (category === 'All' || s.category === category) && s.name.toLowerCase().includes(text))
 
   return (
     <section id="services" className="section">

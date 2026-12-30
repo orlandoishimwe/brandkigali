@@ -1,14 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { useInView } from '../../hooks/useInView'
 import Skeleton from '../ui/Skeleton'
 
 const TINTS = ['from-[#1d5a50]', 'from-[#a32a0a]', 'from-[#5d6b25]']
 const OFFSETS = [0, 210, 350, 420] // px from the center, by distance
 
-export default function Coverflow({ items }) {
+export default function Coverflow({ items, loading = false }) {
   const [current, setCurrent] = useState(0)
-  const [ready, setReady] = useState(false)
-  const [ref, inView] = useInView(false)
+  const ready = !loading
   const [width, setWidth] = useState(() => window.innerWidth)
   const start = useRef(null)
   const count = items.length
@@ -19,13 +17,6 @@ export default function Coverflow({ items }) {
     addEventListener('resize', resize)
     return () => removeEventListener('resize', resize)
   }, [])
-
-  // Skeleton cards hand over to content; B2 will tie this to the real request
-  useEffect(() => {
-    if (!inView || ready) return
-    const id = setTimeout(() => setReady(true), 700)
-    return () => clearTimeout(id)
-  }, [inView, ready])
 
   const go = (step) => setCurrent((c) => (c + step + count) % count)
 
@@ -43,7 +34,7 @@ export default function Coverflow({ items }) {
 
   return (
     <div
-      ref={ref} id="stage" tabIndex={0} aria-busy={!ready} role="group" aria-roledescription="carousel" aria-label="Selected work"
+      id="stage" tabIndex={0} aria-busy={!ready} role="group" aria-roledescription="carousel" aria-label="Selected work"
       className="relative z-20 h-[540px] cursor-grab touch-pan-y select-none overflow-hidden [perspective:1400px]"
       onKeyDown={onKeyDown}
       onPointerDown={(e) => {
@@ -98,7 +89,7 @@ export default function Coverflow({ items }) {
           {icon}
         </button>
       ))}
-      <p className="sr-only" aria-live="polite">{items[current].title}</p>
+      <p className="sr-only" aria-live="polite">{items[current]?.title}</p>
     </div>
   )
 }

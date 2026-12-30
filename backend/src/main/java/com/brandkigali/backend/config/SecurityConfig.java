@@ -9,12 +9,15 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-    // Anyone may read the content. Everything else stays locked until B3 and B4.
+    // Public: reading content and sending an enquiry. Everything else stays locked until B4.
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        // The enquiry form has no login session, so there is no CSRF token to check.
+        http.csrf(csrf -> csrf.ignoringRequestMatchers("/api/enquiries"));
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers("/actuator/health").permitAll()
+                .requestMatchers("/actuator/health", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/projects", "/api/services", "/api/clients").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/enquiries").permitAll()
                 .anyRequest().authenticated());
         return http.build();
     }

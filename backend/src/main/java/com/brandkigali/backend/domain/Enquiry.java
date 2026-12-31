@@ -32,6 +32,7 @@ public class Enquiry {
     public String getStatus() { return status; }
     public Instant getCreatedAt() { return createdAt; }
     public Instant getEmailSentAt() { return emailSentAt; }
+    public void setStatus(String status) { this.status = status; }
     public void markEmailSent() { this.emailSentAt = Instant.now(); }
 
     public Long getId() { return id; }

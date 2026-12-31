@@ -15,6 +15,13 @@ public class AdminUser {
     private String passwordHash;
     private Instant createdAt = Instant.now();
 
+    protected AdminUser() { }
+
+    public AdminUser(String email, String passwordHash) {
+        this.email = email;
+        this.passwordHash = passwordHash;
+    }
+
     public String getEmail() { return email; }
     public String getPasswordHash() { return passwordHash; }
 

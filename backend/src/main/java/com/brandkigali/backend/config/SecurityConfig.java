@@ -1,24 +1,40 @@
 package com.brandkigali.backend.config;
 
+import com.brandkigali.backend.web.LoginRateLimitFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 
 @Configuration
 public class SecurityConfig {
 
-    // Public: reading content and sending an enquiry. Everything else stays locked until B4.
     @Bean
     SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        // The enquiry form has no login session, so there is no CSRF token to check.
-        http.csrf(csrf -> csrf.ignoringRequestMatchers("/api/enquiries"));
+        // CSRF protection for the logged-in admin. The public enquiry form has no session.
+        http.csrf(csrf -> csrf.spa().ignoringRequestMatchers("/api/enquiries"));
         http.authorizeHttpRequests(auth -> auth
                 .requestMatchers("/actuator/health", "/error").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/projects", "/api/services", "/api/clients").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/enquiries").permitAll()
-                .anyRequest().authenticated());
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                .anyRequest().denyAll());
+        http.formLogin(form -> form
+                .loginProcessingUrl("/api/admin/login")
+                .successHandler((request, response, authentication) -> response.setStatus(204))
+                .failureHandler((request, response, exception) -> response.setStatus(401))
+                .permitAll());
+        http.logout(logout -> logout
+                .logoutUrl("/api/admin/logout")
+                .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)));
+        http.exceptionHandling(errors -> errors
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
+        http.addFilterBefore(new LoginRateLimitFilter(), UsernamePasswordAuthenticationFilter.class);
         return http.build();
     }
 }

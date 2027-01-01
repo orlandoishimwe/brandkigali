@@ -5,6 +5,8 @@ export function useTheme() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
+    const icon = document.getElementById('favicon')
+    if (icon) icon.href = `/favicon-${theme}.svg`
   }, [theme])
 
   const toggle = () => {

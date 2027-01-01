@@ -36,13 +36,14 @@ export default function TrailPath() {
       const W = document.documentElement.clientWidth
       const P = path.current
       const e = box('explore'), hero = box('hero'), st = box('stage'), cl = box('clients')
-      const li = box('list'), se = box('seal'), m = box('gmail')
+      const li = box('list'), tm = box('team'), se = box('seal'), m = box('gmail')
       const R = Math.min(se.w / 2 + 14, W / 2 - 6)
 
       const before = [[e.r + 22, e.b - 22], [W * 0.62, hero.b + 20], [W * 0.84, st.y - 30],
         [W * 0.62, st.y + st.h * 0.3], [W * 0.12, st.y + st.h * 0.72], [W * 0.28, st.b + 10],
         [W * 0.82, cl.y + cl.h * 0.25], [W * 0.72, cl.b + 50], [W * 0.55, li.y],
         [W * 0.3, li.y + li.h * 0.5], [W * 0.5, li.b + 30],
+        [W * 0.86, tm.y + tm.h * 0.3], [W * 0.14, tm.y + tm.h * 0.7], [W * 0.5, tm.b],
         [se.cx - R * 0.7, se.cy - R - 40], [se.cx, se.cy - R]]
       const after = [[se.cx + R, se.cy], [Math.min(W - 14, se.cx + R + 30), se.b + 80],
         [Math.min(W - 14, m.r + 90), m.cy - 60], [m.r, m.cy]]

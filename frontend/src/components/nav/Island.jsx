@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const links = [['Home', 'hero'], ['Work', 'work'], ['Services', 'services'], ['About', 'about'], ['Contact', 'contact']]
+const links = [['Home', 'hero'], ['Work', 'work'], ['Services', 'services'], ['Team', 'team'], ['About', 'about'], ['Contact', 'contact']]
 const button = 'cursor-pointer rounded-full px-3.5 py-2 font-display font-bold text-jonquil'
 
 // Name of the section currently in the middle of the screen

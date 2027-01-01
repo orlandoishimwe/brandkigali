@@ -7,6 +7,7 @@ import Contact from './sections/Contact'
 import Footer from './sections/Footer'
 import Hero from './sections/Hero'
 import Services from './sections/Services'
+import Team from './sections/Team'
 import Work from './sections/Work'
 
 export default function App() {
@@ -29,6 +30,7 @@ export default function App() {
         <Hero />
         <Work />
         <Services query={query} category={category} onCategory={setCategory} />
+        <Team />
         <About />
         <Contact />
       </main>

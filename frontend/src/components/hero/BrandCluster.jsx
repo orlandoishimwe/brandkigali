@@ -22,18 +22,19 @@ const createLogos = (count) => Array.from({ length: count }, (_, i) => {
 })
 
 // Turns the flat logo paths into three thick, rounded pieces shared by every logo
-function useParts() {
+function useParts(small) {
   return useMemo(() => PATHS.map((d) => {
     const { paths } = new SVGLoader().parse(`<svg><path d="${d}"/></svg>`)
     const geometry = new THREE.ExtrudeGeometry(paths[0].toShapes(), {
-      depth: 60, bevelThickness: 14, bevelSize: 7, bevelSegments: 6, curveSegments: 24,
+      depth: 60, bevelThickness: 14, bevelSize: 7,
+      bevelSegments: small ? 3 : 6, curveSegments: small ? 10 : 24,
     })
     geometry.rotateX(Math.PI) // SVG y points down
     geometry.computeBoundingBox()
     const c = geometry.boundingBox.getCenter(new THREE.Vector3())
     geometry.center()
     return { geometry, home: new THREE.Vector3(c.x - 731, c.y + 575, 0) }
-  }), [])
+  }), [small])
 }
 
 // Records the cursor path, even when it passes behind the text panel
@@ -67,7 +68,7 @@ const initPiece = (mesh) => {
 }
 
 function Cluster({ count, calm }) {
-  const parts = useParts()
+  const parts = useParts(count < 22)
   const takePath = usePointerPath()
   const groups = useRef([])
   const { camera, gl } = useThree()
@@ -140,7 +141,7 @@ export default function BrandCluster({ active = true }) {
 
   return (
     <div className="absolute inset-0 touch-pan-y" aria-hidden="true">
-      <Canvas dpr={[1, 1.75]} gl={{ toneMappingExposure: 1.25 }} frameloop={active ? 'always' : 'never'}
+      <Canvas dpr={[1, count < 22 ? 1.5 : 1.75]} gl={{ toneMappingExposure: 1.25 }} frameloop={active ? 'always' : 'never'}
         camera={{ position: [0, 0, 1500], fov: 35, near: 1, far: 6000 }}>
         <directionalLight position={[-1, 1, 2]} intensity={1} />
         <Environment resolution={256}>

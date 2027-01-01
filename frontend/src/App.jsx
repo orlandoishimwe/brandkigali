@@ -23,6 +23,7 @@ export default function App() {
 
   return (
     <div className="relative">
+      <a href="#work" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-60 focus:rounded-full focus:bg-timber focus:px-4 focus:py-2 focus:text-jonquil">Skip to content</a>
       <Island query={query} onSearch={search} />
       <main>
         <Hero />

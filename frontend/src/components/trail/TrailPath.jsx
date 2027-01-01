@@ -29,8 +29,8 @@ export default function TrailPath() {
     let total = 1
     let end = 1
     let current = 0
-    let signature = ''
-    let frameId
+    let dirty = true // the line needs redrawing
+    let frameId = 0
 
     const build = () => {
       const W = document.documentElement.clientWidth
@@ -81,11 +81,9 @@ export default function TrailPath() {
     }
 
     const frame = () => {
-      frameId = requestAnimationFrame(frame)
-      // Redraw when the layout changes
-      const next = [document.body.scrollHeight, innerWidth, box('list').h].join()
-      if (next !== signature) {
-        signature = next
+      frameId = 0
+      if (dirty) {
+        dirty = false
         build()
       }
 
@@ -113,10 +111,33 @@ export default function TrailPath() {
         transform: `translate(${x - w / 2}px, ${y - h / 2}px)`,
       })
       document.getElementById('gmail').dataset.filled = t > 0.85
+
+      // Keep animating until the circle arrives, then rest
+      if (Math.abs(target - current) > 0.0005) wake()
     }
 
-    frameId = requestAnimationFrame(frame)
-    return () => cancelAnimationFrame(frameId)
+    function wake() {
+      frameId ||= requestAnimationFrame(frame)
+    }
+    const redraw = () => {
+      dirty = true
+      wake()
+    }
+
+    const observer = new ResizeObserver(redraw)
+    observer.observe(document.body)
+    addEventListener('resize', redraw)
+    addEventListener('scroll', wake, { passive: true })
+    document.fonts.ready.then(redraw)
+    wake()
+
+    return () => {
+      observer.disconnect()
+      removeEventListener('resize', redraw)
+      removeEventListener('scroll', wake)
+      cancelAnimationFrame(frameId)
+      frameId = 0
+    }
   }, [])
 
   return (

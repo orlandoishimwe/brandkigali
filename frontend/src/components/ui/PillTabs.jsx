@@ -22,7 +22,7 @@ export default function PillTabs({ tabs, active, onChange }) {
       {pill && <span aria-hidden="true" style={pill} className="absolute rounded-full bg-scarlet transition-all duration-400 ease-spring motion-reduce:transition-none" />}
       {tabs.map((tab) => (
         <button key={tab} type="button" aria-pressed={tab === active} onClick={() => onChange(tab)}
-          className={`relative cursor-pointer rounded-full px-5 py-2 ${tab === active ? 'text-timber' : ''}`}>
+          className={`relative cursor-pointer rounded-full px-5 py-2 text-[19px] ${tab === active ? 'text-timber' : ''}`}>
           {tab}
         </button>
       ))}

@@ -12,8 +12,8 @@ export default function HoldButton({ children, doneLabel, onConfirm, duration = 
     cancelAnimationFrame(frame.current)
     setDone(false)
     const began = performance.now()
-    const tick = (now) => {
-      const p = Math.min(1, Math.max(0, (now - began) / duration))
+    const tick = () => {
+      const p = Math.min(1, (performance.now() - began) / duration)
       setProgress(p)
       if (p < 1) frame.current = requestAnimationFrame(tick)
       else {

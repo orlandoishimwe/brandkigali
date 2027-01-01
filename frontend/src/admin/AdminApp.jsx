@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import PillTabs from '../components/ui/PillTabs'
 import { api } from './adminApi'
+import AuditLog from './AuditLog'
 import ContentEditor from './ContentEditor'
 import Enquiries from './Enquiries'
 import Login from './Login'
@@ -56,8 +57,10 @@ export default function AdminApp() {
         <h1 className="text-3xl text-scarlet">BrandKigali admin</h1>
         <button type="button" className={button} onClick={logout}>Log out</button>
       </header>
-      <PillTabs tabs={['Enquiries', ...Object.keys(editors)]} active={tab} onChange={setTab} />
-      {tab === 'Enquiries' ? <Enquiries /> : <ContentEditor key={tab} {...editors[tab]} />}
+      <PillTabs tabs={['Enquiries', ...Object.keys(editors), 'Activity']} active={tab} onChange={setTab} />
+      {tab === 'Enquiries' && <Enquiries />}
+      {tab === 'Activity' && <AuditLog />}
+      {editors[tab] && <ContentEditor key={tab} {...editors[tab]} />}
     </main>
   )
 }

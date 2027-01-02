@@ -12,6 +12,8 @@ import com.brandkigali.backend.repository.ProjectRepository;
 import com.brandkigali.backend.repository.ServiceItemRepository;
 import com.brandkigali.backend.service.AuditService;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -46,19 +48,38 @@ public class AdminController {
             @NotBlank @Size(max = 80) @Pattern(regexp = "[a-z0-9-]+") String slug,
             @NotBlank @Size(max = 120) String title,
             @NotBlank @Size(max = 500) String summary,
-            @Size(max = 500) String imageUrl,
-            @Size(max = 500) String videoUrl,
-            int sortOrder, boolean published) { }
+            @Size(max = 500) @Pattern(regexp = Input.MEDIA) String imageUrl,
+            @Size(max = 500) @Pattern(regexp = Input.MEDIA) String videoUrl,
+            @Min(0) @Max(10000) int sortOrder, boolean published) {
+
+        ProjectForm {
+            title = Input.line(title);
+            summary = Input.line(summary);
+            imageUrl = Input.line(imageUrl);
+            videoUrl = Input.line(videoUrl);
+        }
+    }
 
     record ServiceForm(
             @NotBlank @Size(max = 120) String name,
             @NotBlank @Pattern(regexp = "Strategy|Design|Growth") String category,
-            int sortOrder, boolean published) { }
+            @Min(0) @Max(10000) int sortOrder, boolean published) {
+
+        ServiceForm {
+            name = Input.line(name);
+        }
+    }
 
     record ClientForm(
             @NotBlank @Size(max = 160) String name,
-            @Size(max = 500) String logoUrl,
-            int sortOrder, boolean published) { }
+            @Size(max = 500) @Pattern(regexp = Input.MEDIA) String logoUrl,
+            @Min(0) @Max(10000) int sortOrder, boolean published) {
+
+        ClientForm {
+            name = Input.line(name);
+            logoUrl = Input.line(logoUrl);
+        }
+    }
 
     record StatusForm(@NotBlank @Pattern(regexp = "NEW|READ|ANSWERED") String status) { }
 
@@ -89,7 +110,7 @@ public class AdminController {
     /** Newest first, 50 per page. There are deliberately no routes to change entries. */
     @GetMapping("/audit")
     public List<AuditEntry> audit(@RequestParam(defaultValue = "0") int page) {
-        return auditEntries.findAll(PageRequest.of(Math.max(page, 0), 50,
+        return auditEntries.findAll(PageRequest.of(Math.clamp(page, 0, 10_000), 50,
                 Sort.by(Sort.Direction.DESC, "id"))).getContent();
     }
 
@@ -213,18 +234,18 @@ public class AdminController {
     public void duplicate() { }
 
     private Project save(Project p, ProjectForm f) {
-        p.update(f.slug(), f.title().strip(), f.summary().strip(), blankToNull(f.imageUrl()),
+        p.update(f.slug(), f.title(), f.summary(), blankToNull(f.imageUrl()),
                 blankToNull(f.videoUrl()), f.sortOrder(), f.published());
         return projects.saveAndFlush(p);
     }
 
     private ServiceItem save(ServiceItem s, ServiceForm f) {
-        s.update(f.name().strip(), f.category(), f.sortOrder(), f.published());
+        s.update(f.name(), f.category(), f.sortOrder(), f.published());
         return services.saveAndFlush(s);
     }
 
     private Client save(Client c, ClientForm f) {
-        c.update(f.name().strip(), blankToNull(f.logoUrl()), f.sortOrder(), f.published());
+        c.update(f.name(), blankToNull(f.logoUrl()), f.sortOrder(), f.published());
         return clients.saveAndFlush(c);
     }
 
@@ -233,6 +254,6 @@ public class AdminController {
     }
 
     private static String blankToNull(String value) {
-        return value == null || value.isBlank() ? null : value.strip();
+        return value == null || value.isBlank() ? null : value;
     }
 }

@@ -5,6 +5,7 @@ import com.brandkigali.backend.repository.EnquiryRepository;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,8 +19,15 @@ public class EnquiryController {
 
     record NewEnquiry(
             @NotBlank @Size(max = 120) String name,
-            @NotBlank @Email @Size(max = 254) String email,
-            @NotBlank @Size(max = 4000) String message) { }
+            @NotBlank @Email @Size(max = 254) @Pattern(regexp = Input.EMAIL) String email,
+            @NotBlank @Size(max = 4000) String message) {
+
+        NewEnquiry {
+            name = Input.line(name);
+            email = Input.line(email);
+            message = Input.text(message);
+        }
+    }
 
     private final EnquiryRepository enquiries;
 
@@ -30,6 +38,6 @@ public class EnquiryController {
     @PostMapping("/api/enquiries")
     @ResponseStatus(HttpStatus.CREATED)
     public void create(@Valid @RequestBody NewEnquiry body) {
-        enquiries.save(new Enquiry(body.name().strip(), body.email().strip(), body.message().strip()));
+        enquiries.save(new Enquiry(body.name(), body.email(), body.message()));
     }
 }

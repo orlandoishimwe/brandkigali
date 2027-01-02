@@ -27,6 +27,11 @@ public class AuditService {
         save(actor, action, targetType, targetId, detail);
     }
 
+    /** Too many login attempts from one address. */
+    public void loginBlocked() {
+        save("unknown", "LOGIN_BLOCKED", null, null, null);
+    }
+
     @EventListener
     public void loggedIn(AuthenticationSuccessEvent event) {
         save(event.getAuthentication().getName(), "LOGIN", null, null, null);

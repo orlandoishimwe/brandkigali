@@ -1,6 +1,7 @@
 package com.brandkigali.backend.config;
 
-import com.brandkigali.backend.web.LoginRateLimitFilter;
+import com.brandkigali.backend.service.AuditService;
+import com.brandkigali.backend.web.RateLimitFilter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -8,14 +9,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.csrf.CsrfFilter;
 
 @Configuration
 public class SecurityConfig {
 
     @Bean
-    SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    SecurityFilterChain filterChain(HttpSecurity http, AuditService audit) throws Exception {
         // CSRF protection for the logged-in admin. The public enquiry form has no session.
         http.csrf(csrf -> csrf.spa().ignoringRequestMatchers("/api/enquiries"));
         http.authorizeHttpRequests(auth -> auth
@@ -34,7 +35,7 @@ public class SecurityConfig {
                 .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)));
         http.exceptionHandling(errors -> errors
                 .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)));
-        http.addFilterBefore(new LoginRateLimitFilter(), UsernamePasswordAuthenticationFilter.class);
+        http.addFilterBefore(new RateLimitFilter(audit), CsrfFilter.class);
         return http.build();
     }
 }

@@ -3,11 +3,10 @@ import { button } from './styles'
 import { useList } from './useList'
 
 const LABELS = {
-  LOGIN: 'Logged in', LOGIN_FAILED: 'Failed login', LOGOUT: 'Logged out',
+  LOGIN: 'Logged in', LOGIN_FAILED: 'Failed login', LOGOUT: 'Logged out', LOGIN_BLOCKED: 'Login blocked',
   CREATE: 'Added', UPDATE: 'Changed', DELETE: 'Deleted',
 }
 
-// Read only: entries cannot be edited or removed
 function Page({ page }) {
   const { items, error } = useList(`/audit?page=${page}`)
 
